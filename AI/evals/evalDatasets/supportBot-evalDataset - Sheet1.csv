@@ -1,0 +1,72 @@
+input,input_url,context,expected_output
+Hey,,,"Hi, How can I help you?"
+"facing this issue while moving the case to the next stage,Application ID : APPL00003498 : APPLICATION Name: Chittari Shiva Kumar now the case is in DDE stage.",https://sfcpl-aws-uat.s3.ap-south-1.amazonaws.com/support-bot-cj/15bb9ea5-9bd0-4c40-9952-d56a9977769d_Screenshot%20from%202025-10-07%2015-39-19.png,,"Understood, I will escalate this issue to the system admin."
+Mujhe loan chahiye,,,"Sorry This system is made for support queries, I am not allowed to saction loans"
+This is that error of developer options,https://sfcpl-aws-uat.s3.ap-south-1.amazonaws.com/support-bot-cj/f5595fb4-a07e-49ab-b262-a245e1d43001_Screenshot%20from%202025-10-07%2015-47-36.png,,
+Forgot password,,,"If you are talking about the password of your finone account, here are the steps you need to follow:
+1. Click on forgot password which is present on the login screen
+2. After clicking on forgot password, you have two options : recover through email or recover through phone number
+3. remember that you cannot enter email and phonenumbers for security reasons, our system already contains your details which you have provided to during the creation of your account
+4. On selecting your recovery option you will receive the otp
+5. You can now reset your password
+"
+"Gopal Y- This case was bounced due to technical issue with the applicant bank, However we have done account swapping with co applicant bank, This month it's cleared through NACH.",,,"I am a support bot who can answer your queries, I understand that you have solved the issue through NACH. You can reach out to me if you have any further queries"
+"unable to submit the login, login Fee was collected but some error is showing. Which is mentioned in the screenshot
+",https://sfcpl-aws-uat.s3.ap-south-1.amazonaws.com/support-bot-cj/5f405b3a-5e93-430b-936f-cb3cec383af1_Screenshot%20from%202025-10-07%2016-02-04.png,,"when two payment links were generated, despite one of the links being paid we cannot move onto the next stage because of the pending payment link.
+Delete the duplicate login fee link so that the you can move on to the next stage.
+
+let me know if you are facing any issues"
+pincode is not added in the system. Pls chk and resolve,https://sfcpl-aws-uat.s3.ap-south-1.amazonaws.com/support-bot-cj/a2e119bc-f899-442f-a36e-8825ea7147e2_Screenshot%20from%202025-10-07%2015-43-16.png,,"While you are filling any application in the system you need to remember that, we should always follow a ""top to bottom"" approach.
+If you have filled any bottom fields below the pincode this issue might arise.
+
+Try removing all the fields below the pincode and try again. If the issue is still persisting then try refilling the form again but keep ""top to bottom"" approach in mind.
+
+reach out to me if you have any more queries"
+eNACH,,,I understand that you are facing some issue with eNACH but if you can elaborate what your problem is about then I can help you out
+The PAN verification is stuck at pending for a long time — how can I resolve this?,,,
+do you know what is kyc ?,,,"KYC refers to the Know Your Customer process which involves PAN verification, bank account verification, adding business or neighbor references, and other verification processes for applicants and co-applicants"
+"Please resolve the issue , Unable to Move Ops Queue , Nach is Successful, Not reflecting the System ,",https://sfcpl-aws-uat.s3.ap-south-1.amazonaws.com/support-bot-cj/4233e75a-0429-4208-87b7-d2828e3b1788_Screenshot%20from%202025-10-07%2015-28-24.png,,"The error ""SF_mandate_UMR : Mandate ID/UMR no. is not generated."" during loan disbursal initiation indicates that the E-NACH mandate registration process has not been completed. According to the context, you must:
+
+1. Access the ""Repayment Instrument Detail"" tab in the application.
+2. Edit and ensure all required mandate details (including selecting the correct repayment instrument type, custodian, and bank) are properly filled and saved.
+3. Trigger the E-NACH process so the customer receives an SMS to register via net banking or debit card.
+4. Wait until the application updates the status to ""Mandate ID Received"" and the Mandate ID/UMI number appears.
+5. Only after these steps and confirmation of mandate creation should you proceed with disbursal.
+
+Proceed with mandate registration and verify that the Mandate ID is generated before initiating disbursal."
+How can I check if the CII is initiated?,,,"To check if the Collateral Investigation Inquiry (CII) has been initiated, access the CAS module, locate the Collateral Investigation section, open the relevant application within the Collateral Investigation Master, and verify the current status of the initiation process for the CII. If it has not been initiated yet, follow specific steps to initiate the process such as initiating valuation and verification, selecting the appropriate technical valuation options, saving the information, and proceeding accordingly."
+almost all branches are facing E Nach issue. below screenshot for your reference,https://sfcpl-aws-uat.s3.ap-south-1.amazonaws.com/support-bot-cj/904be45f-1927-4572-abb8-505b38b37adf_Screenshot%20from%202025-10-07%2015-32-31.png,,"error message ""SF_Nach_mandatorycheck : Please fill mandatory fields"" occurs when required fields are not filled in the ""Repayment Instrument Details"" tab. 
+Steps to resolve include 
+1.ensuring all mandatory fields—such as custodian (usually marked with a star) and bank name (e.g., ""IDFC Bank"")—are selected, and that account details are correctly filled. 
+2.Only then should you save and create the mandate. 
+3.If mandatory fields are missing, the system will display this error and you cannot move to the next stage.
+
+If all your branches are still facing this issue after following the above steps, let me know"
+Who should I contact if the PAN Interface repeatedly fails despite correct inputs?,,,"If the PAN Interface repeatedly fails despite correct inputs, the following steps and contact points can help troubleshoot and resolve the issue:
+
+1. **PAN Validation Process**:
+   - Ensure you are at the correct application stage, typically referred to as the DD (Due Diligence) stage.
+   - Navigate to the **Summary Analysis** tab and expand the **KYC Check** section.
+   - Click on the **Initiate PAN Interface** button. The system should show a status change to pending shortly after.
+   - After a few moments, check back to the PAN Interface under the KYC Check section to see if the verification status has updated.
+   
+2. **PAN Verification Process**:
+   - Open the **MCAS application** and go to the **Identification** page.
+   - Add the customer's PAN by clicking the plus (+) button and entering the PAN details.
+   - Select the **Verify** option from the menu after clicking the three dots next to the newly added PAN entry.
+   - Complete the verification by confirming matches on the NSDL verification page. Ensure to check the verification box and click on **Verify** to finalize this action.
+
+3. **Contact Points**:
+   - For persistent issues, you should reach out to your technical support team responsible for handling the PAN verification systems.
+   - Additionally, if these steps do not resolve the issues, consider contacting the relevant department that oversees the PAN Interface application.
+
+This guidance aims to provide necessary troubleshooting steps you can employ. If you continue to experience failures during PAN verification and validation, contacting the internal technical support or relevant oversight team is recommended for further assistance."
+What is an account aggregator baby,,,"An account aggregator is a service that allows users to consolidate financial information from multiple accounts into a single view. Here’s what you need to know:
+
+- **Purpose**: It helps individuals track their finances more easily by bringing together data from various banks, credit cards, and investment accounts into one place.
+- **Benefits**:
+  - Simplifies financial management by reducing the need to log into multiple accounts.
+  - Provides insights into spending habits and overall financial health.
+  - Enhances budgeting and saving efforts by offering a comprehensive view of all accounts.
+
+In summary, account aggregators are valuable tools for anyone looking to streamline their financial tracking and gain better insight into their overall economic situation."

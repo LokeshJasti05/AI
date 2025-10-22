@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <title>Evaluation Report</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <style>
+        :root{--gap:16px;--border:1px solid #d0d7de;--bg:#fff;--muted:#6e7781;--ok:#127a2e;--warn:#b54708;--err:#b42318;--chip-bg:#f2f4f7}
+        body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,Noto Sans,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,"Noto Color Emoji",sans-serif;color:#101828;background:#f8fafc;line-height:1.45}
+        .page{max-width:1200px;margin:24px auto 80px;padding:0 16px}
+        h1{font-size:22px;margin:8px 0 20px}
+        .section{background:var(--bg);border:var(--border);border-radius:10px;padding:16px;margin-bottom:20px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+        .section-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+        .section-title{font-weight:600;font-size:16px;margin:0}
+        .chip{font-size:12px;color:#344054;background:var(--chip-bg);border-radius:999px;padding:4px 10px;border:1px solid #e4e7ec;white-space:nowrap}
+        .grids{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+        @media (max-width:900px){.grids{grid-template-columns:1fr}}
+        .card{border:var(--border);border-radius:8px;overflow:hidden;background:#fff}
+        .card h3{margin:0;padding:10px 12px;font-size:14px;background:#f9fafb;border-bottom:var(--border)}
+        table{width:100%;border-collapse:collapse;table-layout:fixed}
+        th,td{border-bottom:var(--border);padding:8px 10px;vertical-align:top;word-break:break-word;font-size:13px}
+        th{text-align:left;background:#fcfcfd;width:28%;color:#475467}
+        .meta{margin-top:12px;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:start;border-top:var(--border);padding-top:12px}
+        .feedback{color:#344054;font-size:13px;white-space:pre-wrap;background:#f9fafb;border:1px dashed #e5e7eb;padding:10px;border-radius:8px}
+        .status{font-weight:600;font-size:12px;padding:6px 10px;border-radius:999px;border:1px solid #e4e7ec;background:#f2f4f7;color:#344054;white-space:nowrap;height:fit-content}
+        .status.ok{color:var(--ok);background:#ecfdf3;border-color:#abefc6}
+        .status.warn{color:var(--warn);background:#fffaeb;border-color:#fedf89}
+        .status.err{color:var(--err);background:#fef3f2;border-color:#fecdcf}
+        .small{color:var(--muted);font-size:12px}
+        .json-cell{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;background:#0b1020;color:#e6f0ff;border-radius:6px;padding:8px 10px;overflow:auto;max-height:280px}
+    </style>
+</head>
+<body>
+    <div class="page">
+        <h1>Evaluation Report — Expected vs Output</h1>
+        <div id="container"></div>
+    </div>
+    <script>
+        const dataRows = DATA_ROWS_PLACEHOLDER;
+        
+        const pretty = v => {
+            try {
+                if (typeof v === 'string') {
+                    const s = v.trim();
+                    if ((s.startsWith('{') && s.endsWith('}')) || (s.startsWith('[') && s.endsWith(']'))) {
+                        try {
+                            return JSON.stringify(JSON.parse(s), null, 2);
+                        } catch (e) {
+                            if (s.includes("'")) {
+                                const jsonStr = s.replace(/'/g, '"')
+                                                 .replace(/True/g, 'true')
+                                                 .replace(/False/g, 'false')
+                                                 .replace(/None/g, 'null');
+                                try {
+                                    return JSON.stringify(JSON.parse(jsonStr), null, 2);
+                                } catch (e2) {
+                                    return s;
+                                }
+                            }
+                            return s;
+                        }
+                    }
+                    return v;
+                }
+                return JSON.stringify(v, null, 2);
+            } catch (e) {
+                return String(v);
+            }
+        };
+        
+        function statusClass(s) {
+            if (!s) return '';
+            const t = s.toString().toLowerCase();
+            if (t.includes('pass') || t.includes('ok') || t.includes('success') || t === 'true') return 'ok';
+            if (t.includes('fail') || t.includes('error') || t === 'false') return 'err';
+            return 'warn';
+        }
+        
+        const container = document.getElementById('container');
+        dataRows.forEach((row, idx) => {
+            const section = document.createElement('section');
+            section.className = 'section';
+            
+            const header = document.createElement('div');
+            header.className = 'section-header';
+            header.innerHTML = `<h2 class="section-title">#${idx + 1}</h2><div class="chip"><span class="small">Input</span> — ${row.input ? row.input : 'N/A'}</div>`;
+            
+            const grids = document.createElement('div');
+            grids.className = 'grids';
+            
+            const expected = document.createElement('div');
+            expected.className = 'card';
+            expected.innerHTML = `<h3>Expected Output</h3><table><tr><th>JSON</th><td><pre class="json-cell">${pretty(row.expected_output ?? '')}</pre></td></tr></table>`;
+            
+            const output = document.createElement('div');
+            output.className = 'card';
+            output.innerHTML = `<h3>Actual Output</h3><table><tr><th>JSON</th><td><pre class="json-cell">${pretty(row.output ?? '')}</pre></td></tr></table>`;
+            
+            grids.appendChild(expected);
+            grids.appendChild(output);
+            
+            const meta = document.createElement('div');
+            meta.className = 'meta';
+            meta.innerHTML = `<div class="feedback">${row.feedback ? pretty(row.feedback) : 'No feedback'}</div><div class="status ${statusClass(row.status)}">${row.status ?? 'Unknown'}</div>`;
+            
+            section.appendChild(header);
+            section.appendChild(grids);
+            section.appendChild(meta);
+            container.appendChild(section);
+        });
+    </script>
+</body>
+</html>
+
